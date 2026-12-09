@@ -20,12 +20,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^3.0.10",
+    "@astrojs/react": "^4.4.2",
     "@astrojs/tailwind": "^5.1.0",
     "@fontsource-variable/inter": "^5.0.16",
     "@fontsource/source-sans-pro": "^5.1.0",
     "@types/three": "^0.161.2",
-    "astro": "^5.2.5",
+    "astro": "^5.18.2",
     "gsap": "^3.12.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -33,6 +33,9 @@
     "three": "^0.161.0"
   },
   "devDependencies": {
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.5"
+  },
+  "overrides": {
+    "sharp": "$sharp"
   }
 }
