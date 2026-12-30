@@ -7,6 +7,7 @@ import footer from '../content/footer.html?raw';
 ---
 <Layout><Fragment set:html={navigation}/><main id="main" class="wrap"><Hero/><Fragment set:html={portfolio}/></main><Fragment set:html={footer}/>
 <script is:inline src="/assets/motion-video.js" defer></script>
+<script is:inline src="/assets/case/case.js" defer></script>
 <script is:inline>
 document.querySelectorAll('.timeline details').forEach(detail => {
   detail.addEventListener('toggle', () => {

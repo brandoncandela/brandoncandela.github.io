@@ -1,0 +1,51 @@
+/* Investigator case. Every class starts with bc- so it can sit inside any tool without touching its styles. */
+.bc-strip,.bc-dlg{--p:#fff;--i:#16202e;--m:#52606f;--l:#d9e0e8;--s:#f3f6f9;--n:#17375e;--on:#fff;--ok:#1f6b45;--oks:#edf6f1;--no:#8a4b08;--nos:#fdf5ea;font-family:"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--i);line-height:1.5;text-align:left;letter-spacing:normal}
+@media(prefers-color-scheme:dark){.bc-auto{--p:#15191f;--i:#eef2f6;--m:#a6b1bd;--l:#343c46;--s:#1e242c;--n:#bcd6f5;--on:#10233b;--ok:#7fd3a0;--oks:#16291f;--no:#f0b66b;--nos:#2d2313}}
+.bc-strip *,.bc-dlg *{box-sizing:border-box}
+.bc-strip{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;width:min(1080px,calc(100% - 32px));margin:24px auto;padding:18px 22px;background:var(--p);border:1px solid var(--l);border-radius:6px;position:relative;z-index:1}
+.bc-strip.bc-in{width:auto;margin:24px 0}
+.bc-strip>div:first-child{flex:1 1 320px}
+.bc-strip strong{display:block;font-size:1.12rem;font-weight:700;letter-spacing:-.01em;color:var(--i)}
+.bc-strip p{margin:3px 0 0;font-size:.95rem;color:var(--m);max-width:68ch}
+.bc-side{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bc-note{font-size:.86rem;color:var(--m)}.bc-note:empty{display:none}
+.bc-strip .bc-btn,.bc-dlg .bc-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:44px;margin:0;padding:10px 18px;border:0;border-radius:6px;background:var(--n);color:var(--on);font-family:inherit;font-weight:600;font-size:.95rem;line-height:1.3;text-decoration:none;cursor:pointer;box-shadow:none}
+.bc-strip .bc-btn:hover,.bc-dlg .bc-btn:hover{filter:brightness(1.18)}
+.bc-strip :focus-visible,.bc-dlg :focus-visible{outline:3px solid #4a90d9;outline-offset:2px}
+.bc-dlg{width:min(720px,calc(100vw - 24px));max-width:none;max-height:min(860px,calc(100dvh - 24px));margin:auto;padding:0;border:0;border-radius:8px;background:var(--p);overflow:auto;box-shadow:0 24px 80px rgb(10 24 42/.35)}
+.bc-dlg::backdrop{background:rgb(13 26 43/.6)}
+.bc-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px 24px;background:var(--p);border-bottom:1px solid var(--l);font-size:.9rem;font-weight:600;color:var(--m)}
+.bc-dlg .bc-x,.bc-dlg .bc-link{min-height:44px;width:auto;margin:0;padding:8px 12px;border:0;background:none;box-shadow:none;color:var(--n);font-family:inherit;font-weight:600;font-size:.92rem;line-height:1.3;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.bc-dlg .bc-link:hover,.bc-dlg .bc-x:hover{text-decoration:underline}
+.bc-rail{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;background:var(--s);border-bottom:1px solid var(--l)}
+.bc-rail li{margin:0;padding:10px 12px 9px 24px;border-bottom:3px solid transparent;font-size:.88rem;color:var(--m)}
+.bc-rail li[aria-current]{border-color:var(--n);color:var(--i);font-weight:600}.bc-rail span,.bc-rail small{display:block}.bc-rail small{font-size:.8rem;font-weight:400}
+.bc-body{padding:24px}
+.bc-body h2{margin:0 0 16px;font-size:1.4rem;line-height:1.3;font-weight:700;letter-spacing:-.015em;color:var(--i);text-wrap:balance}.bc-body h2:focus,.bc-why:focus{outline:0}
+.bc-body blockquote{margin:0 0 16px;padding:14px 18px;background:var(--s);border:0;border-radius:6px;font-size:1rem;color:var(--i)}
+.bc-facts{display:grid;gap:0;margin:0 0 20px;border-top:1px solid var(--l)}
+.bc-facts div{display:grid;grid-template-columns:minmax(120px,.42fr) 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--l)}
+.bc-facts dt{margin:0;color:var(--m);font-size:.92rem;font-weight:400}.bc-facts dd{margin:0;color:var(--i);font-size:.95rem;font-weight:600}
+.bc-ex h3{margin:0 0 8px;font-size:.95rem;font-weight:600;color:var(--i)}
+.bc-ex details{margin:0 0 8px;padding:0;border:1px solid var(--l);border-radius:6px;background:var(--p)}
+.bc-ex summary{padding:11px 14px;font-size:.95rem;font-weight:600;color:var(--n);cursor:pointer}
+.bc-ex p{margin:0;padding:0 14px 13px;font-size:.95rem;color:var(--i);white-space:pre-line;overflow-wrap:anywhere}
+.bc-opts{display:grid;gap:8px;margin-top:20px}
+.bc-dlg .bc-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:48px;margin:0;padding:12px 16px;border:1.5px solid #8794a3;border-radius:6px;background:var(--p);color:var(--i);font-family:inherit;font-weight:500;font-size:.98rem;line-height:1.4;text-align:left;cursor:pointer;box-shadow:none;opacity:1}
+.bc-dlg .bc-opt:hover:enabled{border-color:var(--n);background:var(--s)}.bc-dlg .bc-opt:disabled{cursor:default}
+.bc-opt small{flex:none;max-width:45%;font-size:.8rem;font-weight:600;text-align:right}
+.bc-dlg .bc-key{border-color:var(--ok);background:var(--oks)}.bc-key small{color:var(--ok)}
+.bc-dlg .bc-mine{border-color:var(--no);background:var(--nos)}.bc-mine small{color:var(--no)}
+.bc-dlg .bc-dim{border-color:var(--l);color:var(--m)}
+.bc-why{margin-top:20px;padding-top:18px;border-top:1px solid var(--l);scroll-margin-bottom:24px}.bc-why strong{font-size:1.05rem;color:var(--i)}.bc-why p{margin:6px 0 16px;font-size:1rem;color:var(--i);max-width:64ch}
+.bc-sum{margin:0 0 18px;font-size:1.05rem;color:var(--i)}
+.bc-memo{margin:0 0 22px;padding:0;list-style:none;border-top:1px solid var(--l)}.bc-memo li{margin:0;padding:12px 0;border-bottom:1px solid var(--l)}
+.bc-memo span,.bc-memo b,.bc-memo small{display:block}.bc-memo span{font-size:.9rem;color:var(--m)}.bc-memo b{margin-top:2px;font-size:.98rem;font-weight:600;color:var(--i)}.bc-memo small{margin-top:2px;font-size:.88rem;color:var(--no)}
+.bc-end{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.bc-fine{margin:18px 0 0;font-size:.84rem;color:var(--m)}
+@media(max-width:560px){.bc-body{padding:20px 16px}.bc-top{padding-left:16px}.bc-rail li{padding-left:16px}.bc-body h2{font-size:1.22rem}.bc-facts div{grid-template-columns:1fr;gap:1px}.bc-dlg .bc-opt.bc-key,.bc-dlg .bc-opt.bc-mine{flex-direction:column;align-items:flex-start;gap:4px}.bc-opt small{max-width:none;text-align:left}}
+@media(prefers-reduced-motion:no-preference){.bc-why{animation:bc-in .22s ease-out}@keyframes bc-in{from{opacity:0;transform:translateY(6px)}}}
+/* Portfolio case list */
+.bc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:18px 0 0;padding:0;list-style:none}
+.bc-list a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:44px;padding:13px 0;border-top:1px solid rgb(128 140 155/.35);color:inherit;text-decoration:none}
+.bc-list a:hover b{text-decoration:underline}.bc-list b{display:block;font-weight:600}.bc-list small{display:block;font-size:.86rem;opacity:.75}.bc-list .bc-status{flex:none;font-size:.86rem;font-weight:600;color:#0066cc}
+@media(prefers-color-scheme:dark){.bc-list .bc-status{color:#6cb4ff}}
+@media(max-width:760px){.bc-list{grid-template-columns:1fr}}

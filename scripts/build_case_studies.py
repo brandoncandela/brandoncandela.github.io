@@ -487,6 +487,9 @@ def render(s: dict) -> str:
     out.append('<footer>All data in this project is synthetic or public. Built and tested by Brandon Candela. <a href="/case-studies/">All case studies</a> · <a href="/">Portfolio</a></footer>')
     if s.get("tour"):
         out.append('<script src="/assets/motion-video.js" defer></script>')
+    if s["slug"] == "modelguard":
+        # ModelGuard has no hosted demo, so its investigator case opens from the case study.
+        out.append('<script src="/assets/case/case.js" data-case="modelguard" data-after="main > .actions" data-theme="auto" defer></script>')
     out.append("</body>\n</html>\n")
     return "\n".join(out)
 
