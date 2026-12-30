@@ -317,6 +317,11 @@ STUDIES = [
         ],
         "tests": ("20 node:test cases", ["A missing middle name or unknown identifier is never a mismatch", "An unverified DOB conflict is not a false positive; a verified one needs evidence and a source", "Name and full DOB escalate despite a country conflict", "Day-month reversals are ambiguous, and age is judged on the article date", "Unsafe links are rejected and stale QC is flagged after a customer change"]),
         "results": ["Nine training cases that each test a tricky situation", "A disagreement query between SQL and expected outcomes that returns zero rows"],
+        "sql": [
+            ("Review workload", "Group the training cases by their SQL-derived disposition.", "SELECT disposition, COUNT(*) AS case_count\nFROM training_triage\nGROUP BY disposition;"),
+            ("Missing evidence", "Find missing identifiers without labeling them as mismatches.", "SELECT field, COUNT(*) AS unknown_count\nFROM comparison_examples\nWHERE state = 'unknown'\nGROUP BY field;"),
+            ("Connect cases", "Connect each training case with its rule-based SQL result.", "SELECT t.id, t.label, v.disposition\nFROM training_cases AS t\nJOIN training_triage AS v ON v.id = t.id\nORDER BY t.id;"),
+        ],
         "limits": ["Training cases are fictional", "News search depends on GDELT coverage", "The full case store in data-model.sql is a design proposal, not used by the demo"],
         "next": ["Storing reviews in the proposed case store", "Source reliability scoring per outlet", "Batch review of many hits for one customer"],
         "docs": [],
@@ -462,6 +467,10 @@ def render(s: dict) -> str:
                + '<h3 style="margin-top:18px">Technologies</h3><ul class="chips">' + "".join(f"<li>{esc(t)}</li>" for t in s["tech"]) + "</ul></section>")
     out.append('<section class="cs card"><h2>Engineering decisions</h2><div class="decisions">'
                + "".join(f"<div><b>{esc(a)}</b><p>{esc(b)}</p></div>" for a, b in s["decisions"]) + "</div></section>")
+    if s.get("sql"):
+        out.append('<section class="cs card"><h2>The SQL</h2>'
+                   + "".join(f'<h3>{esc(t)}</h3><p>{esc(d)}</p><pre tabindex="0" aria-label="{esc(t)} SQL" style="margin:0 0 18px;padding:16px;overflow-x:auto;border-radius:12px;background:rgb(0 102 204 / .08);color:var(--ink);font-size:.85rem;line-height:1.6"><code style="padding:0;background:none">{esc(q)}</code></pre>' for t, d, q in s["sql"])
+                   + f'<p><a href="{s["repo"]}#sql-portfolio-start-here">Read the SQL walkthrough and run the queries</a></p></section>')
     count, items = s["tests"]
     out.append('<section class="cs two">'
                f'<div class="card"><h2>Tests</h2><p><b style="color:var(--ink)">{esc(count)}</b>, run with one command and no network.</p><ul class="tight">'

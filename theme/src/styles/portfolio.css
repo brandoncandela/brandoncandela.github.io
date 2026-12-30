@@ -839,3 +839,30 @@ footer { background:transparent; }
   .tlink { color: #6cb4ff; }
   .tlink:hover { color: #9ecbff; }
 }
+
+
+/* ---- Career results strip ---- */
+#impact { padding-top: 22px; }
+.impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.impact li { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid rgb(255 255 255 / .7); border-radius: 18px; background: var(--glass); box-shadow: 0 12px 32px rgb(30 58 138 / .07); }
+.impact b { color: var(--ink); font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.1; }
+.impact span { color: var(--muted); font-size: .93rem; line-height: 1.5; }
+.impact em { margin-top: auto; padding-top: 6px; color: #0058b0; font-size: .82rem; font-style: normal; font-weight: 600; }
+
+/* ---- Demo clips: the link fills the card, the pause button sits on top ---- */
+.fcard .shot { position: relative; border: 0; border-radius: 0; }
+.fcard .shot > a { display: block; width: 100%; height: 100%; }
+.clip-toggle { position: absolute; right: 12px; bottom: 12px; min-height: 32px; padding: 5px 13px; border: 0; border-radius: 999px; background: rgb(29 29 31 / .82); color: #fff; font: 600 .78rem/1.2 inherit; font-family: inherit; cursor: pointer; }
+.clip-toggle:hover { background: #000; }
+
+.method { margin: 22px 0 0; }
+.timeline .earlier ul { grid-column: 2; margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); }
+.timeline .earlier b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 960px) { .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .timeline .earlier ul { grid-column: 1; } }
+@media (max-width: 560px) { .impact { gap: 10px; } .impact li { padding: 16px; } }
+@media (prefers-color-scheme: dark) {
+  .impact li { border-color: rgb(255 255 255 / .08); box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
+  .impact em { color: #6cb4ff; }
+}
