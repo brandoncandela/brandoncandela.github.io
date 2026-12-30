@@ -866,3 +866,6 @@ footer { background:transparent; }
   .impact li { border-color: rgb(255 255 255 / .08); box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
   .impact em { color: #6cb4ff; }
 }
+
+/* Seven secondary cards: the first spans the row so the other six fill two even rows */
+.mcard.wide { grid-column: 1 / -1; }
