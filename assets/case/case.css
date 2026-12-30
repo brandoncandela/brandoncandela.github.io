@@ -28,6 +28,8 @@
 .bc-ex h3{margin:0 0 8px;font-size:.95rem;font-weight:600;color:var(--i)}
 .bc-ex details{margin:0 0 8px;padding:0;border:1px solid var(--l);border-radius:6px;background:var(--p)}
 .bc-ex summary{padding:11px 14px;font-size:.95rem;font-weight:600;color:var(--n);cursor:pointer}
+.bc-dlg .bc-ex summary{display:flex;justify-content:space-between;gap:12px;list-style:none}.bc-dlg .bc-ex summary::-webkit-details-marker{display:none}
+.bc-dlg .bc-ex summary::after{content:"Open";font-size:.84rem;font-weight:600;color:var(--m)}.bc-dlg .bc-ex details[open] summary::after{content:"Hide"}
 .bc-ex p{margin:0;padding:0 14px 13px;font-size:.95rem;color:var(--i);white-space:pre-line;overflow-wrap:anywhere}
 .bc-opts{display:grid;gap:8px;margin-top:20px}
 .bc-dlg .bc-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:48px;margin:0;padding:12px 16px;border:1.5px solid #8794a3;border-radius:6px;background:var(--p);color:var(--i);font-family:inherit;font-weight:500;font-size:.98rem;line-height:1.4;text-align:left;cursor:pointer;box-shadow:none;opacity:1}
